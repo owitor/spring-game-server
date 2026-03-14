@@ -1,0 +1,8 @@
+spring:
+  application:
+    name: test-server
+
+game:
+  server:
+    event:
+      max-retries: 3

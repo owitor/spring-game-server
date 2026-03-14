@@ -1,0 +1,50 @@
+spring:
+  main:
+    banner-mode: "off"
+
+  messages:
+    basename: i18n/message
+    encoding: UTF-8
+
+  datasource:
+    url: jdbc:postgresql://localhost/rpg-battle
+    username: postgres
+    password: postgres
+
+  data:
+    web:
+      pageable:
+        default-page-size: 10
+        max-page-size: 250
+
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        default_schema: public
+        jdbc:
+          time_zone: UTC
+        format_sql: true
+        transaction:
+          jta:
+            platform: org.hibernate.engine.transaction.jta.platform.internal.NoJtaPlatform
+    show-sql: false
+
+  flyway:
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+    enabled: true
+    create-schemas: true
+    schemas: public
+    default-schema: public
+
+logging:
+  level:
+    org.springframework.data.redis: INFO
+    io.lettuce.core: INFO

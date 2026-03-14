@@ -1,0 +1,11 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: server
+
+game:
+  server:
+    event:
+      max-retries: 3
